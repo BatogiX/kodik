@@ -18,22 +18,20 @@ kodik-utils = { version = "0.2", path = "kodik-utils" }
 ua_generator = "0.5"
 serde = "1.0"
 log = "0.4"
-tokio = "1.52"
+tokio = "1.54"
 serde_json = "1.0"
 reqwest = { version = "0.13", features = ["cookies"] }
-base64 = "0.22"
+base64 = "0.23"
 lazy-regex = "3.6"
-serde-saphyr = "0.0.27"
+serde-saphyr = "3.1"
 arc-swap = "1.9"
 clap = "4.6"
-dirs = "6.0"
+dirs = "7.0"
 thiserror = "2.0"
 anyhow = "1.0"
-mpv-client = { version = "2", package = "mpv-client-cross", features = ["macros"] }
-# mpv-client = { path = "../mpv-client/mpv-client", package = "mpv-client-cross", features = ["macros"] }
+mpv-client = { version = "4", package = "mpv-client-cross", features = ["macros"] }
 futures = "0.3"
-env_logger = "0.11"
-webpki-root-certs = "1.0.7"
+webpki-root-certs = "1.0"
 
 [workspace.lints.rust]
 unsafe_code = "deny"
@@ -69,7 +67,6 @@ panic = "abort"
 edition = "2024"
 license = "AGPL-3.0"
 repository = "https://github.com/BatogiX/kodik"
-homepage = "https://github.com/BatogiX/kodik"
 documentation = "https://docs.rs/kodik-parser"
 keywords = ["rust", "library", "kodik", "parser"]
 categories = ["api-bindings"]
