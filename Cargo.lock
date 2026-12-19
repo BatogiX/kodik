@@ -1240,9 +1240,9 @@ dependencies = [
 
 [[package]]
 name = "mpv-client-cross"
-version = "4.0.1"
+version = "4.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2a9ae794b44a6d8280756fa492219ced835079bc05cf6bb5979fdf51a53105f3"
+checksum = "3d1a8f86dc9b2ba0a9d0891c54424c8c3dcb79a3e1357995a280aa800ce80aaa"
 dependencies = [
  "log",
  "mpv-client-cross-macros",
@@ -1253,9 +1253,9 @@ dependencies = [
 
 [[package]]
 name = "mpv-client-cross-macros"
-version = "4.0.1"
+version = "4.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1e4f51485389a43e6913d0001ce8e534380e022295658d447010966bf4adb9a2"
+checksum = "51d5eea86bd1c373435f948f299c3c71412557f841518c0f0cc0bf790d41b778"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1264,9 +1264,9 @@ dependencies = [
 
 [[package]]
 name = "mpv-client-cross-sys"
-version = "4.0.1"
+version = "4.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "23c51f13d441fe23059bfe735d8d8ce7468e4259e5f3eda787ce18bb59714678"
+checksum = "d003cfdefd609e28b9e3f5e2c618c8b9eaeb1a968f40df86c0ec82ab7ef93486"
 dependencies = [
  "bindgen",
  "prettyplease",
