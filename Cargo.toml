@@ -16,23 +16,24 @@ kodik-utils = { version = "0.2", path = "kodik-utils" }
 
 # members deps
 ua_generator = "0.5"
-serde = "1.0"
+serde = "1"
 log = "0.4"
-tokio = "1.54"
-serde_json = "1.0"
+tokio = "1"
+serde_json = "1"
 reqwest = { version = "0.13", features = ["cookies"] }
 base64 = "0.23"
-lazy-regex = "3.6"
-serde-saphyr = "3.1"
-arc-swap = "1.9"
-clap = "4.6"
-dirs = "7.0"
-thiserror = "2.0"
-anyhow = "1.0"
+lazy-regex = "3"
+serde-saphyr = "3"
+arc-swap = "1"
+clap = "4"
+dirs = "7"
+thiserror = "2"
+anyhow = "1"
 mpv-client = { version = "4", package = "mpv-client-cross", features = ["macros"] }
 # mpv-client = { path = "../mpv-client/mpv-client", package = "mpv-client-cross", features = ["macros"] }
 futures = "0.3"
-webpki-root-certs = "1.0"
+webpki-root-certs = "1"
+chrono = "0.4"
 
 [workspace.lints.rust]
 unsafe_code = "deny"

@@ -11,7 +11,7 @@ static ACHIEVEMENTS: OnceCell<Vec<Achievement>> = OnceCell::const_new();
 /// Returns an error if the HTTP request fails or the YAML response cannot be parsed.
 pub async fn fetch_not_anime_ids(client: &Client, neko_id: &str) -> Result<Option<&'static [usize]>, Error> {
     const ACHIEVEMENTS_URL: &str =
-        "https://raw.githubusercontent.com/shikimori/neko-achievements/refs/heads/master/priv/rules/_franchises.yml";
+        "https://raw.githubusercontent.com/shikirip/neko-achievements/refs/heads/master/priv/rules/_franchises.yml";
 
     let achievements = ACHIEVEMENTS
         .get_or_try_init(|| async {

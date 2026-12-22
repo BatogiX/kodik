@@ -1,8 +1,10 @@
 use std::collections::HashSet;
 
 use crate::{AnimeKind, AnimeStatus, UserRate, deserialize_usize_from_string_or_number};
+use chrono::NaiveDate;
 use kodik_utils::{Client, ClientExt as _};
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize};
+
 const LIMIT: usize = 50;
 
 #[derive(Debug, Serialize)]
@@ -51,10 +53,12 @@ impl Franchise {
       animes(franchise: $franchise, page: $page, limit: $limit, excludeIds: $excludeIds, order: aired_on, status: "!anons") {
         id
         name
+        kind
         status
         episodes
         episodesAired
-        kind
+        airedOn { date }
+        releasedOn { date }
 
         related {
           relationKind
@@ -155,16 +159,34 @@ impl Franchise {
     }
 }
 
+fn de_incomplete_date<'de, D>(d: D) -> Result<Option<NaiveDate>, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    #[derive(Deserialize)]
+    struct Wrap {
+        date: Option<String>,
+    }
+
+    Ok(Option::<Wrap>::deserialize(d)?
+        .and_then(|w| w.date)
+        .and_then(|s| NaiveDate::parse_from_str(&s, "%Y-%m-%d").ok()))
+}
+
 #[derive(Deserialize, Debug)]
 #[serde(rename_all = "camelCase")]
 pub struct Anime {
     #[serde(deserialize_with = "deserialize_usize_from_string_or_number")]
     pub id: usize,
     pub name: String,
-    pub status: AnimeStatus,
     pub kind: AnimeKind,
+    pub status: AnimeStatus,
     pub episodes: usize,
     pub episodes_aired: usize,
+    #[serde(default, deserialize_with = "de_incomplete_date")]
+    pub aired_on: Option<NaiveDate>,
+    #[serde(default, deserialize_with = "de_incomplete_date")]
+    pub released_on: Option<NaiveDate>,
     pub related: Vec<Relation>,
     pub user_rate: Option<UserRate>,
 }

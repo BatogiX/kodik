@@ -1,7 +1,13 @@
+use chrono::NaiveDate;
 use kodik_utils::{Client, ClientExt as _};
-use serde::Deserialize;
+use serde::{Deserialize, Deserializer};
 
 use crate::{AnimeKind, AnimeStatus, UserRate};
+
+pub fn de_date<'de, D: Deserializer<'de>>(d: D) -> Result<Option<NaiveDate>, D::Error> {
+    let s: Option<String> = Option::deserialize(d)?;
+    Ok(s.and_then(|s| NaiveDate::parse_from_str(&s, "%Y-%m-%d").ok()))
+}
 
 #[derive(Debug, Deserialize)]
 pub struct Anime {
@@ -14,8 +20,10 @@ pub struct Anime {
     pub status: AnimeStatus,
     pub episodes: usize,
     pub episodes_aired: usize,
-    // aired_on: String,
-    // released_on: String,
+    #[serde(default, deserialize_with = "de_date")]
+    pub aired_on: Option<NaiveDate>,
+    #[serde(default, deserialize_with = "de_date")]
+    pub released_on: Option<NaiveDate>,
     // rating: String,
     pub franchise: Option<String>,
     pub user_rate: Option<UserRate>,
