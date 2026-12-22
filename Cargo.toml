@@ -63,7 +63,7 @@ lto = "fat"
 codegen-units = 1
 strip = "symbols"
 opt-level = 3
-panic = "abort"
+# panic = "abort"
 
 [workspace.package]
 edition = "2024"
