@@ -9,22 +9,34 @@ pub fn de_date<'de, D: Deserializer<'de>>(d: D) -> Result<Option<NaiveDate>, D::
     Ok(s.and_then(|s| NaiveDate::parse_from_str(&s, "%Y-%m-%d").ok()))
 }
 
+fn first_element_as_option<'de, D>(deserializer: D) -> Result<Option<String>, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    let items: Vec<Option<String>> = Deserialize::deserialize(deserializer)?;
+    Ok(items.into_iter().next().flatten())
+}
+
 #[derive(Debug, Deserialize)]
 pub struct Anime {
     pub id: usize,
     pub name: String,
-    // russian: String,
+    pub russian: Option<String>,
     // url: String,
     pub kind: AnimeKind,
     // score: String,
     pub status: AnimeStatus,
     pub episodes: usize,
     pub episodes_aired: usize,
-    #[serde(default, deserialize_with = "de_date")]
+    #[serde(deserialize_with = "de_date")]
     pub aired_on: Option<NaiveDate>,
-    #[serde(default, deserialize_with = "de_date")]
+    #[serde(deserialize_with = "de_date")]
     pub released_on: Option<NaiveDate>,
     // rating: String,
+    #[serde(deserialize_with = "first_element_as_option")]
+    pub english: Option<String>,
+    #[serde(deserialize_with = "first_element_as_option")]
+    pub japanese: Option<String>,
     pub franchise: Option<String>,
     pub user_rate: Option<UserRate>,
 }

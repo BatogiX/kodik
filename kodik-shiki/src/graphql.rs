@@ -53,12 +53,15 @@ impl Franchise {
       animes(franchise: $franchise, page: $page, limit: $limit, excludeIds: $excludeIds, order: aired_on, status: "!anons") {
         id
         name
+        russian
         kind
         status
         episodes
         episodesAired
         airedOn { date }
         releasedOn { date }
+        english
+        japanese
 
         related {
           relationKind
@@ -179,6 +182,7 @@ pub struct Anime {
     #[serde(deserialize_with = "deserialize_usize_from_string_or_number")]
     pub id: usize,
     pub name: String,
+    pub russian: Option<String>,
     pub kind: AnimeKind,
     pub status: AnimeStatus,
     pub episodes: usize,
@@ -187,6 +191,8 @@ pub struct Anime {
     pub aired_on: Option<NaiveDate>,
     #[serde(default, deserialize_with = "de_incomplete_date")]
     pub released_on: Option<NaiveDate>,
+    pub english: Option<String>,
+    pub japanese: Option<String>,
     pub related: Vec<Relation>,
     pub user_rate: Option<UserRate>,
 }
