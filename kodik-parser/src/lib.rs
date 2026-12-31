@@ -8,7 +8,7 @@ mod parser;
 mod scraper;
 mod state;
 
-pub use api::{KodikApiResponse, TranslationType};
+pub use api::{KodikApiResponse, SearchResult, TranslationType};
 pub use error::{Error, Result};
 pub use parser::Links;
 pub use state::KODIK_STATE;

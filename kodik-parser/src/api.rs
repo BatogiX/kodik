@@ -78,9 +78,25 @@ pub type Results = Vec<SearchResult>;
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 pub struct SearchResult {
+    pub id: String,
+    // pub r#type: String, change to Enum
     pub link: String,
     pub title: String,
+    // pub title_orig: String,
+    // pub other_title: String,
     pub translation: Translation,
+    pub year: usize,
+    // pub kinopoisk_id: String,
+    // pub imdb_id: String,
+    // pub worldart_link: String,
+    // pub shikimori_id: String,
+    // pub quality: String, change to Enum
+    // pub camrip: bool,
+    // pub lgbt: bool,
+    // pub blocked_countries: Vec<>,
+    // pub created_at: NaiveDate,
+    // pub updated_at: NaiveDate,
+    // pub screenshots: Vec<String>,
     pub seasons: Option<BTreeMap<usize, Season>>,
 }
 
