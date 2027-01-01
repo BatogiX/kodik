@@ -276,7 +276,6 @@ pub fn extract_endpoint(body: &str) -> crate::Result<String> {
 }
 
 #[cfg(test)]
-#[allow(clippy::unwrap_used, clippy::expect_used, clippy::indexing_slicing)]
 mod tests {
     use super::*;
 

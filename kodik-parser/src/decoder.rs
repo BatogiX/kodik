@@ -108,7 +108,6 @@ pub fn decode_base64(input: &str) -> crate::Result<String> {
 }
 
 #[cfg(test)]
-#[allow(clippy::unwrap_used, clippy::expect_used, clippy::indexing_slicing)]
 mod tests {
     use super::*;
     use crate::scraper::{Link, Links};
