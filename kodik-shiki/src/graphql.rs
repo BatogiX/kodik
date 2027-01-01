@@ -1,9 +1,10 @@
 use std::collections::HashSet;
 
-use crate::{AnimeKind, AnimeStatus, UserRate, deserialize_usize_from_string_or_number};
 use chrono::NaiveDate;
 use kodik_utils::{Client, ClientExt as _};
 use serde::{Deserialize, Deserializer, Serialize};
+
+use crate::{AnimeKind, AnimeStatus, UserRate, deserialize_usize_from_string_or_number};
 
 const LIMIT: usize = 50;
 

@@ -1,14 +1,14 @@
-use reqwest::{
-    Client, RequestBuilder, Response, StatusCode,
-    header::{ACCEPT, ACCEPT_LANGUAGE, HeaderMap, HeaderName, HeaderValue, USER_AGENT},
-};
-use serde::{Serialize, de::DeserializeOwned};
-use std::{fmt::Debug, future::Future, time::Duration};
+use std::fmt::Debug;
+use std::future::Future;
+use std::time::Duration;
+
+use reqwest::header::{ACCEPT, ACCEPT_LANGUAGE, HeaderMap, HeaderName, HeaderValue, USER_AGENT};
+use reqwest::{Client, RequestBuilder, Response, StatusCode};
+use serde::Serialize;
+use serde::de::DeserializeOwned;
 use tokio::time;
-use ua_generator::{
-    fastrand::{self, Rng},
-    ua,
-};
+use ua_generator::fastrand::{self, Rng};
+use ua_generator::ua;
 
 pub trait ClientExt {
     /// Posts data to the given URL and deserializes the response as JSON.

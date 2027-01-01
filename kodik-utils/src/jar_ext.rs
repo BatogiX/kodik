@@ -1,9 +1,8 @@
+use std::fs::File;
+use std::io::{BufRead, BufReader};
+use std::path::Path;
+
 use reqwest::cookie::Jar;
-use std::{
-    fs::File,
-    io::{BufRead, BufReader},
-    path::Path,
-};
 
 pub trait JarExt {
     /// Loads cookies from a Netscape-format cookie file.

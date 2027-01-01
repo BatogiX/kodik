@@ -1,6 +1,8 @@
-use crate::scraper::Link;
-use crate::{KODIK_STATE, scraper::Response};
-use base64::{Engine as _, engine::general_purpose};
+use base64::Engine as _;
+use base64::engine::general_purpose;
+
+use crate::KODIK_STATE;
+use crate::scraper::{Link, Response};
 
 const MIN_SHIFT: u8 = 0;
 const MAX_SHIFT: u8 = 26;

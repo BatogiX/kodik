@@ -1,7 +1,5 @@
-use std::sync::{
-    Arc, LazyLock,
-    atomic::{AtomicBool, AtomicU8, Ordering},
-};
+use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
+use std::sync::{Arc, LazyLock};
 
 use arc_swap::ArcSwap;
 use tokio::sync::Notify;

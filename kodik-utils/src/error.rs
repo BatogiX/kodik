@@ -1,6 +1,7 @@
 //! Error types for the Kodik library.
-use reqwest::header;
 use std::string;
+
+use reqwest::header;
 use thiserror::Error as ThisError;
 
 pub type Result<T, E = Error> = std::result::Result<T, E>;

@@ -1,8 +1,8 @@
-use crate::KODIK_STATE;
-use crate::decoder;
-use crate::scraper::Response;
 use kodik_utils::{Client, ClientExt as _};
 use serde::Serialize;
+
+use crate::scraper::Response;
+use crate::{KODIK_STATE, decoder};
 
 #[derive(Debug)]
 pub struct Links {

@@ -1,8 +1,6 @@
-use std::{
-    collections::BTreeMap,
-    fmt::{Debug, Display},
-    str::FromStr,
-};
+use std::collections::BTreeMap;
+use std::fmt::{Debug, Display};
+use std::str::FromStr;
 
 use kodik_utils::{Client, ClientExt as _};
 use lazy_regex::Regex;
